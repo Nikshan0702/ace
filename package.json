@@ -1,0 +1,10 @@
+{
+  "name": "ace-power-shutter-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node build.mjs && npx --yes serve dist -l 3010"
+  }
+}
