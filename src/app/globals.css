@@ -107,9 +107,10 @@ img {
   align-items: center;
   gap: 28px;
   padding: 0 max(28px, calc((100vw - 1240px) / 2));
-  border-bottom: 1px solid #ffffff24;
-  background: linear-gradient(180deg, #05070be8, #071a36a8);
-  backdrop-filter: blur(16px);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
 }
 .brand {
   color: var(--white);
@@ -809,6 +810,46 @@ img {
   font-size: 11px;
 }
 
+/* Floating WhatsApp contact button */
+.whatsapp-float {
+  position: fixed;
+  z-index: 1000;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 20px;
+  border: 1px solid #ffffff50;
+  border-radius: 999px;
+  background: #25d366;
+  box-shadow: 0 8px 26px #0006;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+.whatsapp-icon {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
+  color: #fff;
+}
+.whatsapp-float:hover {
+  transform: translateY(-3px);
+  background: #1fbd5a;
+  box-shadow: 0 12px 30px #0008;
+}
+.whatsapp-float:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
 /* Interior page hero and service detail */
 .pageHero {
   padding: 165px 0 80px;
@@ -897,15 +938,32 @@ img {
     width: 42px;
     height: 42px;
     place-items: center;
-    border: 1px solid #ffffff60;
+    border: 0;
     border-radius: 50%;
-    background: #071a36;
+    background: transparent;
     color: var(--white);
     cursor: pointer;
   }
   .mobileQuote {
     min-height: 40px;
     padding: 10px 14px;
+  }
+  .whatsapp-float {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: 56px;
+    min-height: 56px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .whatsapp-float > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
   }
   .mobilePanel {
     position: absolute;
@@ -1178,5 +1236,6 @@ img {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    transform: none !important;
   }
 }
