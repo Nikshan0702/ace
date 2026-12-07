@@ -1,22 +1,21 @@
 import { Breadcrumb, CTASection } from '@/components/site';
-export const metadata = {
-  title: 'About ACE Power Shutter',
-  description: 'Learn about ACE Power Shutter and its roller shutter services across Melbourne.',
-  alternates: { canonical: '/about/' },
-};
+import { pageMetadata, breadcrumbSchema, JsonLd } from '@/lib/seo';
+export const metadata = pageMetadata({
+  absoluteTitle: 'About ACE Power Shutter | Melbourne Roller Shutter Specialists',
+  description:
+    'Meet ACE Power Shutter, Melbourne roller shutter specialists for sales, installation, repairs, servicing and motor replacement. Quality work, on time, every time.',
+  path: '/about/',
+});
 import Image from 'next/image';
 export default function About() {
   return (
     <main>
+      <JsonLd data={breadcrumbSchema([{ name: 'About', path: '/about/' }])} />
       <section className="pageHero">
         <div className="wrap">
           <Breadcrumb items={[{ name: 'About' }]} />
           <div className="eyebrow">ACE Power Shutter · Melbourne</div>
-          <h1 className="title">
-            Secure. Reliable.
-            <br />
-            Built for You.
-          </h1>
+          <h1 className="title">Melbourne roller shutter specialists.</h1>
           <p className="lead">Quality work, on time, every time.</p>
         </div>
       </section>
@@ -41,10 +40,11 @@ export default function About() {
       <section className="section">
         <div className="wrap split aboutImage">
           <Image
-            src="/images/sales.png"
+            src="/images/sales.jpg"
             width={800}
             height={550}
             alt="External roller shutters fitted to a Melbourne home"
+            sizes="(max-width:760px) 100vw, 50vw"
           />
           <div>
             <div className="eyebrow">Melbourne, Victoria</div>

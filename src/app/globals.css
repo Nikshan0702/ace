@@ -2,8 +2,9 @@
   --black: #05070b;
   --navy: #071a36;
   --navy-light: #102a4d;
-  --blue: #1266df;
-  --blue-light: #78aefc;
+  /* Matched to the logo blue (#017bfa); --blue is a touch deeper so white button text passes WCAG AA. */
+  --blue: #0a6ee6;
+  --blue-light: #4ca3ff;
   --white: #f7f8fa;
   --silver: #c5ccd6;
   --muted: #a2adbd;
@@ -83,8 +84,8 @@ img {
   color: #fff;
 }
 .pill.blue:hover {
-  border-color: #0847a6;
-  background: #0847a6;
+  border-color: #0857c0;
+  background: #0857c0;
 }
 .textlink {
   display: inline-block;
@@ -113,13 +114,21 @@ img {
   backdrop-filter: none;
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   color: var(--white);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.1em;
   white-space: nowrap;
 }
-.brand span {
+.brandLogo {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+}
+.brandText span {
   display: block;
   margin-top: 5px;
   color: var(--silver);
@@ -178,16 +187,15 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 55%;
-  filter: grayscale(15%) saturate(75%) contrast(112%) brightness(72%);
+  object-position: 75% 60%;
+  filter: saturate(90%) contrast(105%) brightness(92%);
 }
 .hero::before {
   position: absolute;
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(90deg, #05070bf2 0%, #071a36aa 42%, #05070b28 100%),
-    radial-gradient(ellipse at 52% 46%, transparent 32%, #05070b80 100%);
+    linear-gradient(90deg, #05070bf0 0%, #071a36b8 38%, #05070b10 72%, transparent 100%);
   content: '';
   pointer-events: none;
 }
@@ -275,7 +283,7 @@ img {
   color: #59616b;
 }
 .paper .eyebrow {
-  color: #0847a6;
+  color: #0857c0;
 }
 .introGrid {
   display: grid;
@@ -418,7 +426,7 @@ img {
 }
 .serviceCard:hover .serviceArrow {
   transform: translate(2px, -2px);
-  background: #0847a6;
+  background: #0857c0;
 }
 
 /* Benefits, property showcase, process and brand image */
@@ -616,7 +624,7 @@ img {
   color: var(--blue-light);
 }
 .paper .faqItem summary:hover {
-  color: #0847a6;
+  color: #0857c0;
 }
 .faqItem p {
   max-width: 700px;
@@ -680,7 +688,7 @@ img {
 .form select:focus,
 .form textarea:focus {
   border-color: var(--blue-light);
-  box-shadow: 0 0 0 2px #1266df40;
+  box-shadow: 0 0 0 2px #017bfa40;
 }
 .form select option {
   background: var(--navy);
@@ -919,7 +927,17 @@ img {
   .brand {
     font-size: 13px;
   }
-  .brand span {
+  .brand {
+    gap: 9px;
+  }
+  .header .brandText > span {
+    display: none;
+  }
+  .header .brandLogo {
+    width: 44px;
+    height: 44px;
+  }
+  .brandText span {
     font-size: 7px;
     letter-spacing: 0.17em;
   }
@@ -984,17 +1002,20 @@ img {
     font-size: 14px;
   }
   .hero {
-    min-height: 780px;
-    align-items: flex-end;
-    padding: 140px 0 58px;
+    min-height: 0;
+    align-items: flex-start;
+    padding: 300px 0 52px;
+  }
+
+  .hero::before {
+    background: linear-gradient(180deg, #05070b99 0, transparent 90px, transparent 230px, #05070b 330px);
   }
   .heroImage {
-    object-position: 54% center;
-  }
-  .hero::before {
-    background:
-      linear-gradient(90deg, #05070bdc, #071a3680 65%, #05070b42),
-      radial-gradient(ellipse, transparent 30%, #05070b70);
+    height: 330px;
+    filter: none;
+    object-position: center 80%;
+    transform: scale(1.55);
+    transform-origin: 55% 78%;
   }
   .hero h1 {
     font-size: clamp(50px, 13vw, 72px);
@@ -1162,18 +1183,28 @@ img {
   .brand {
     font-size: 11px;
   }
-  .brand span {
+  .brandText span {
     font-size: 6px;
   }
   .mobileQuote {
     padding-inline: 10px;
     font-size: 11px;
+    white-space: nowrap;
+  }
+  .header .brandLogo {
+    width: 38px;
+    height: 38px;
+  }
+  .brand {
+    gap: 7px;
+    letter-spacing: 0.04em;
   }
   .header {
     gap: 8px;
+    padding: 0 10px 0 14px;
   }
   .hero {
-    min-height: min(740px, 100svh);
+    min-height: 0;
   }
   .hero h1 {
     font-size: clamp(42px, 13vw, 52px);
@@ -1224,6 +1255,178 @@ img {
   }
   .steps {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Fixed call and WhatsApp bar on phones */
+.mobileCallBar {
+  display: none;
+}
+@media (max-width: 760px) {
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  .whatsapp-float {
+    display: none;
+  }
+  .mobileCallBar {
+    position: fixed;
+    z-index: 1000;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid #ffffff24;
+    background: #05070bf2;
+    backdrop-filter: blur(8px);
+  }
+  .mobileCallBar a {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .mobileCallBar-call {
+    background: var(--blue);
+  }
+  .mobileCallBar-whatsapp {
+    background: #13843f;
+  }
+  .pageHero .actions .pill {
+    flex: 1 1 200px;
+  }
+}
+
+/* Trust strip under the hero */
+.trustStrip {
+  border-block: 1px solid #ffffff1c;
+  background: var(--navy);
+}
+.trustList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.trustItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 22px 14px;
+  color: var(--silver);
+  font-size: 12px;
+  line-height: 1.35;
+}
+.trustItem svg {
+  flex: 0 0 auto;
+  color: var(--blue-light);
+}
+.trustItem b {
+  display: block;
+  color: var(--white);
+  font-size: 15px;
+}
+.trustItem.isPlaceholder {
+  outline: 1px dashed #ffb84d;
+  outline-offset: -6px;
+}
+.trustItem em {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  color: #ffb84d;
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Recent jobs, before and after */
+.jobsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 36px;
+}
+.jobPhotos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.jobPhotos figure {
+  position: relative;
+  margin: 0;
+}
+.jobPhotos img,
+.photoPlaceholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.photoPlaceholder {
+  display: grid;
+  place-items: center;
+  border: 1px dashed #ffb84d;
+  background: var(--navy-light);
+  color: #ffb84d;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+.jobPhotos figcaption {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 3px 8px;
+  background: #05070bcc;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.jobCard h3 {
+  margin: 14px 0 4px;
+  font-size: 18px;
+}
+.jobCard p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 1050px) {
+  .trustList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .trustList {
+    grid-template-columns: 1fr 1fr;
+  }
+  .trustItem {
+    padding: 16px 8px;
+  }
+  .trustItem b {
+    font-size: 14px;
+  }
+  .jobsGrid {
+    display: flex;
+    overflow-x: auto;
+    gap: 14px;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+  }
+  .jobCard {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
   }
 }
 

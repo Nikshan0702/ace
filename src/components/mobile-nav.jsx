@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
+import { whatsappUrl } from '@/lib/contact';
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -44,6 +45,9 @@ export default function MobileNav() {
             Contact
           </Link>
           <a href="tel:1300025111">Call 1300 025 111</a>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+            WhatsApp us
+          </a>
         </nav>
       )}
     </div>

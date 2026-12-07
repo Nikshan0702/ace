@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { Phone } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { services, faqs, photos } from '@/lib/site-data';
 import { Breadcrumb, CTASection, ServiceGallery, FAQList } from '@/components/site';
 import QuoteForm from '@/components/quote-form';
+import { SITE_URL, businessId, serviceRegions, pageMetadata, breadcrumbSchema, JsonLd } from '@/lib/seo';
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
@@ -11,11 +13,12 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
   return s
-    ? {
+    ? pageMetadata({
         title: s.short + ' Melbourne',
-        description: s.subtitle,
-        alternates: { canonical: `/services/${s.slug}/` },
-      }
+        description: s.metaDescription || s.subtitle,
+        path: `/services/${s.slug}/`,
+        image: photos[s.image],
+      })
     : { title: 'Service not found' };
 }
 export default async function ServicePage({ params }) {
@@ -23,14 +26,45 @@ export default async function ServicePage({ params }) {
   const s = services.find((x) => x.slug === slug);
   if (!s) return notFound();
   const related = services.filter((x) => x.slug !== slug).slice(0, 3);
+  const path = `/services/${s.slug}/`;
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE_URL}${path}#service`,
+    name: `${s.short} Melbourne`,
+    serviceType: s.short,
+    description: s.metaDescription || s.intro,
+    url: `${SITE_URL}${path}`,
+    image: `${SITE_URL}${photos[s.image]}`,
+    provider: { '@id': businessId },
+    areaServed: [
+      { '@type': 'City', name: 'Melbourne' },
+      ...serviceRegions.map((name) => ({ '@type': 'Place', name })),
+    ],
+  };
   return (
     <main>
+      <JsonLd data={serviceSchema} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Services', path: '/services/' },
+          { name: s.short, path },
+        ])}
+      />
       <section className="pageHero">
         <div className="wrap">
           <Breadcrumb items={[{ name: 'Services', href: '/services/' }, { name: s.short }]} />
           <div className="eyebrow">ACE Power Shutter · Melbourne</div>
           <h1 className="title">{s.title}</h1>
           <p className="lead">{s.subtitle}</p>
+          <div className="actions">
+            <a className="pill blue" href="tel:1300025111">
+              <Phone size={15} aria-hidden="true" /> Call 1300 025 111
+            </a>
+            <Link className="pill" href="/contact/">
+              Get a free quote
+            </Link>
+          </div>
         </div>
       </section>
       <section className="section">
@@ -95,7 +129,7 @@ export default async function ServicePage({ params }) {
             items={s.questions.map((q) => [
               q,
               faqs.find((f) => f[0] === q)?.[1] ||
-                'Contact ACE Power Shutter to discuss your requirements and arrange the next step. Call 1300 025 111 or use the quote form.',
+                'Contact ACE Power Shutter to discuss your requirements and arrange the next step. Call 1300 025 111 or message us on WhatsApp.',
             ])}
           />
         </div>
@@ -106,7 +140,7 @@ export default async function ServicePage({ params }) {
             <div className="eyebrow">Get a clear quote</div>
             <h2>Tell us what you need.</h2>
             <p className="lead">
-              For {s.short.toLowerCase()} in Melbourne, share a few details and we’ll help you with
+              For {s.short.toLowerCase()} in Melbourne, call or WhatsApp us and we’ll help you with the
               next steps.
             </p>
           </div>
