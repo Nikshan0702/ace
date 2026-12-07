@@ -1,8 +1,6 @@
 import { FaWhatsapp } from 'react-icons/fa';
 
-const whatsappMessage =
-  'Hi ACE Power Shutter! I would like to enquire about your roller shutter services. Could you please assist me?';
-const whatsappUrl = `https://wa.me/61421700034?text=${encodeURIComponent(whatsappMessage)}`;
+import { whatsappUrl } from '@/lib/contact';
 
 export default function WhatsAppButton() {
   return (

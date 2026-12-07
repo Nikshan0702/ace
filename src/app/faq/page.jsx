@@ -1,14 +1,16 @@
 import { faqs } from '@/lib/site-data';
 import { Breadcrumb, CTASection, FAQList } from '@/components/site';
-export const metadata = {
-  title: 'Frequently Asked Questions',
+import { pageMetadata, breadcrumbSchema, JsonLd } from '@/lib/seo';
+export const metadata = pageMetadata({
+  title: 'Roller Shutter FAQs | Repairs, Motors & Costs',
   description:
-    'Answers to common questions about ACE Power Shutter services and Melbourne service areas.',
-  alternates: { canonical: '/faq/' },
-};
+    'Answers to common roller shutter questions: stuck shutters, motor faults, manual-to-electric upgrades, servicing, costs and the Melbourne areas ACE Power Shutter covers.',
+  path: '/faq/',
+});
 export default function FAQ() {
   return (
     <main>
+      <JsonLd data={breadcrumbSchema([{ name: 'FAQ', path: '/faq/' }])} />
       <section className="pageHero">
         <div className="wrap">
           <Breadcrumb items={[{ name: 'FAQ' }]} />

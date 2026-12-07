@@ -1,21 +1,47 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { LEAD_FLAG } from '@/components/lead-tracker';
+import { Phone } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 import { services } from '@/lib/site-data';
+import { whatsappUrl } from '@/lib/contact';
+
+const endpoint = process.env.NEXT_PUBLIC_QUOTE_API_ENDPOINT;
+
+// Shown instead of the form until an online enquiry endpoint is configured.
+function QuickQuote() {
+  return (
+    <div className="quickQuote">
+      <p className="lead">
+        Call or WhatsApp us for a free quote. Tell us your suburb and what you need, and we’ll take
+        it from there.
+      </p>
+      <div className="actions">
+        <a className="pill blue" href="tel:1300025111">
+          <Phone size={15} aria-hidden="true" /> Call 1300 025 111
+        </a>
+        <a className="pill" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+          <FaWhatsapp aria-hidden="true" /> WhatsApp us
+        </a>
+      </div>
+    </div>
+  );
+}
 
 export default function QuoteForm() {
+  if (!endpoint) return <QuickQuote />;
+  return <OnlineQuoteForm />;
+}
+
+function OnlineQuoteForm() {
   const [status, setStatus] = useState('idle');
+  const router = useRouter();
 
   async function handleSubmit(event) {
     event.preventDefault();
     const form = event.currentTarget;
-    const endpoint = process.env.NEXT_PUBLIC_QUOTE_API_ENDPOINT;
-
-    if (!endpoint) {
-      setStatus('unavailable');
-      return;
-    }
-
     setStatus('loading');
     try {
       const response = await fetch(endpoint, {
@@ -26,6 +52,10 @@ export default function QuoteForm() {
       if (!response.ok) throw new Error('Request failed');
       form.reset();
       setStatus('success');
+      try {
+        sessionStorage.setItem(LEAD_FLAG, '1');
+      } catch {}
+      router.push('/thank-you/');
     } catch {
       setStatus('error');
     }
@@ -84,7 +114,6 @@ export default function QuoteForm() {
             'We could not send your enquiry. Please try again or call 1300 025 111.'}
           {status === 'unavailable' &&
             'Enquiries cannot yet be submitted online. Please call 1300 025 111 or email info@acepowershutter.com.au.'}
-          {status === 'idle' && 'Online enquiry endpoint is not configured yet.'}
           {status === 'loading' && 'Submitting your enquiry…'}
         </p>
       </div>

@@ -1,22 +1,24 @@
 import { MapPin, Phone, Mail } from 'lucide-react';
 import { Breadcrumb, CTASection } from '@/components/site';
 import QuoteForm from '@/components/quote-form';
-export const metadata = {
-  title: 'Contact ACE Power Shutter',
+import { pageMetadata, breadcrumbSchema, JsonLd } from '@/lib/seo';
+export const metadata = pageMetadata({
+  absoluteTitle: 'Free Roller Shutter Quotes Melbourne | Contact ACE Power Shutter',
   description:
-    'Contact ACE Power Shutter for roller shutter sales, installation, repairs and servicing in Melbourne.',
-  alternates: { canonical: '/contact/' },
-};
+    'Get a free roller shutter quote in Melbourne. Call 1300 025 111, WhatsApp 0421 700 034 or email ACE Power Shutter about repairs, motors, servicing or installation.',
+  path: '/contact/',
+});
 export default function Contact() {
   return (
     <main>
+      <JsonLd data={breadcrumbSchema([{ name: 'Contact', path: '/contact/' }])} />
       <section className="pageHero">
         <div className="wrap">
           <Breadcrumb items={[{ name: 'Contact' }]} />
           <div className="eyebrow">Get in touch</div>
           <h1 className="title">Tell us what you need.</h1>
           <p className="lead">
-            Call the team or leave your details to start a conversation about roller shutters.
+            Call or WhatsApp the team for a free roller shutter quote anywhere in Melbourne.
           </p>
         </div>
       </section>
@@ -42,7 +44,7 @@ export default function Contact() {
             </p>
           </aside>
           <div>
-            <h2>Request a quote</h2>
+            <h2>Get a free quote</h2>
             <QuoteForm />
           </div>
         </div>

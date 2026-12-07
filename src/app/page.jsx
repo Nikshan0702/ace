@@ -4,6 +4,14 @@ import { ArrowUpRight, Phone } from 'lucide-react';
 import { ServiceGallery, CTASection, FAQList } from '@/components/site';
 import { faqs, benefits, photos } from '@/lib/site-data';
 import QuoteForm from '@/components/quote-form';
+import { TrustStrip, RecentJobs } from '@/components/trust';
+import { pageMetadata } from '@/lib/seo';
+export const metadata = pageMetadata({
+  absoluteTitle: 'Roller Shutters Melbourne | ACE Power Shutter',
+  description:
+    'Roller shutter repairs, motor replacement, servicing and installation for Melbourne homes and businesses. Stuck or jammed shutter? Free quotes on 1300 025 111.',
+  path: '/',
+});
 export default function Home() {
   return (
     <main>
@@ -17,17 +25,16 @@ export default function Home() {
           sizes="100vw"
         />
         <div className="wrap heroContent">
-          <div className="eyebrow">Melbourne · Residential & commercial</div>
+          <div className="eyebrow">Secure. Reliable. Built for you.</div>
           <h1>
-            Secure.
+            Roller shutters
             <br />
-            Reliable.
-            <br />
-            Built for You.
+            Melbourne.
           </h1>
           <p>
-            Premium roller shutter sales, installation, servicing, repairs and motor replacement for
-            homes and businesses across Melbourne.
+            Stuck shutter, failed motor or new install? We handle roller shutter repairs, motor
+            replacement, servicing and installation for Melbourne homes and businesses. Free
+            quotes.
           </p>
           <div className="actions">
             <Link className="pill blue" href="/contact/">
@@ -49,6 +56,7 @@ export default function Home() {
           for Melbourne properties
         </div>
       </section>
+      <TrustStrip />
       <section className="section" id="introduction">
         <div className="wrap introGrid">
           <div className="introPhoto">
@@ -104,6 +112,7 @@ export default function Home() {
           <ServiceGallery />
         </div>
       </section>
+      <RecentJobs />
       <section className="section benefitsSection">
         <div className="wrap">
           <div className="eyebrow">Made for everyday living</div>
