@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { ArrowUpRight, Phone } from 'lucide-react';
 import { ServiceGallery, CTASection, FAQList } from '@/components/site';
 import { faqs, benefits, photos } from '@/lib/site-data';
+import QuoteForm from '@/components/quote-form';
 export default function Home() {
   return (
     <main>
@@ -227,6 +228,23 @@ export default function Home() {
             </Link>
           </div>
           <FAQList items={faqs} limit={3} />
+        </div>
+      </section>
+      <section className="section contactHome">
+        <div className="wrap contactGrid">
+          <div>
+            <div className="eyebrow">Talk to the team</div>
+            <h2>
+              Let’s talk about
+              <br />
+              your shutters.
+            </h2>
+            <p className="lead">
+              Call <a href="tel:1300025111">1300 025 111</a> or email{' '}
+              <a href="mailto:info@acepowershutter.com.au">info@acepowershutter.com.au</a>.
+            </p>
+          </div>
+          <QuoteForm />
         </div>
       </section>
       <CTASection />

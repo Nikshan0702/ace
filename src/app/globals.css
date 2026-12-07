@@ -119,17 +119,6 @@ img {
   letter-spacing: 0.1em;
   white-space: nowrap;
 }
-.headerBrand {
-  display: block;
-  width: clamp(190px, 22vw, 280px);
-  line-height: 0;
-}
-.headerBrand img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
 .brand span {
   display: block;
   margin-top: 5px;
@@ -821,18 +810,12 @@ img {
   font-size: 11px;
 }
 
-/* Floating contact choices */
-.contact-float {
+/* Floating WhatsApp contact button */
+.whatsapp-float {
   position: fixed;
   z-index: 1000;
   right: max(22px, env(safe-area-inset-right));
   bottom: max(22px, env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-}
-.contact-trigger {
   display: inline-flex;
   min-height: 56px;
   align-items: center;
@@ -841,89 +824,36 @@ img {
   padding: 0 20px;
   border: 1px solid #ffffff50;
   border-radius: 999px;
-  background: var(--blue);
+  background: #25d366;
   box-shadow: 0 8px 26px #0006;
   color: #fff;
   font-size: 14px;
   font-weight: 700;
-  cursor: pointer;
   transition:
     transform 180ms ease,
     box-shadow 180ms ease,
     background 180ms ease;
 }
-.contact-trigger svg {
-  width: 23px;
-  height: 23px;
+.whatsapp-icon {
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
+  color: #fff;
 }
-.contact-trigger:hover {
+.whatsapp-float:hover {
   transform: translateY(-3px);
-  background: #0847a6;
+  background: #1fbd5a;
   box-shadow: 0 12px 30px #0008;
 }
-.contact-trigger:focus-visible,
-.contact-option:focus-visible {
+.whatsapp-float:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 4px;
-}
-.contact-options {
-  display: grid;
-  min-width: 220px;
-  gap: 6px;
-  padding: 8px;
-  border: 1px solid #ffffff2b;
-  border-radius: 12px;
-  background: var(--navy);
-  box-shadow: 0 12px 32px #0008;
-}
-.contact-option {
-  display: flex;
-  min-height: 48px;
-  align-items: center;
-  gap: 11px;
-  padding: 10px 13px;
-  border-radius: 8px;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background 160ms ease;
-}
-.contact-option-whatsapp svg {
-  color: #25d366;
-}
-.contact-option-call svg {
-  color: var(--blue-light);
-}
-.contact-option:hover {
-  background: #ffffff18;
 }
 
 /* Interior page hero and service detail */
 .pageHero {
   padding: 165px 0 80px;
   background: radial-gradient(ellipse at 82% 35%, #153760, transparent 45%), var(--black);
-}
-.faqHero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--black);
-}
-.faqHeroImage {
-  z-index: -2;
-  object-fit: cover;
-  object-position: center;
-  filter: brightness(78%);
-}
-.faqHero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(5, 7, 11, 0.92) 0%, rgba(5, 7, 11, 0.58) 48%, rgba(5, 7, 11, 0.18) 100%);
-}
-.faqHeroContent {
-  position: relative;
 }
 .pageHero .title {
   max-width: 900px;
@@ -986,8 +916,12 @@ img {
     grid-template-columns: 1fr auto;
     padding: 0 18px;
   }
-  .headerBrand {
-    width: clamp(140px, 34vw, 205px);
+  .brand {
+    font-size: 13px;
+  }
+  .brand span {
+    font-size: 7px;
+    letter-spacing: 0.17em;
   }
   .nav,
   .headerActions {
@@ -1014,17 +948,15 @@ img {
     min-height: 40px;
     padding: 10px 14px;
   }
-  .contact-float {
+  .whatsapp-float {
     right: max(16px, env(safe-area-inset-right));
     bottom: max(16px, env(safe-area-inset-bottom));
-  }
-  .contact-trigger {
     width: 56px;
     min-height: 56px;
     padding: 0;
     border-radius: 50%;
   }
-  .contact-trigger > span {
+  .whatsapp-float > span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1227,8 +1159,11 @@ img {
   .wrap {
     width: calc(100% - 30px);
   }
-  .headerBrand {
-    width: clamp(128px, 40vw, 150px);
+  .brand {
+    font-size: 11px;
+  }
+  .brand span {
+    font-size: 6px;
   }
   .mobileQuote {
     padding-inline: 10px;

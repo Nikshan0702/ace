@@ -1,6 +1,6 @@
 import './globals.css';
 import { SiteHeader, SiteFooter } from '@/components/site';
-import ContactButton from '@/components/contact-button';
+import WhatsAppButton from '@/components/whatsapp-button';
 export const metadata = {
   metadataBase: new URL('https://www.acepowershutter.com.au'),
   title: {
@@ -48,7 +48,7 @@ export default function RootLayout({ children }) {
         <SiteHeader />
         {children}
         <SiteFooter />
-        <ContactButton />
+        <WhatsAppButton />
       </body>
     </html>
   );
