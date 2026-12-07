@@ -1,5 +1,6 @@
 import { faqs } from '@/lib/site-data';
 import { Breadcrumb, CTASection, FAQList } from '@/components/site';
+import Image from 'next/image';
 export const metadata = {
   title: 'Frequently Asked Questions',
   description:
@@ -9,8 +10,16 @@ export const metadata = {
 export default function FAQ() {
   return (
     <main>
-      <section className="pageHero">
-        <div className="wrap">
+      <section className="pageHero faqHero">
+        <Image
+          className="faqHeroImage"
+          src="/images/ace-header.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+        />
+        <div className="wrap faqHeroContent">
           <Breadcrumb items={[{ name: 'FAQ' }]} />
           <div className="eyebrow">A little more information</div>
           <h1 className="title">Frequently asked questions.</h1>

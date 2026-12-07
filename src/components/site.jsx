@@ -7,9 +7,14 @@ import MobileNav from './mobile-nav';
 export function SiteHeader() {
   return (
     <header className="header">
-      <Link href="/" className="brand" aria-label="ACE Power Shutter home">
-        ACE POWER SHUTTER
-        <span>SECURE. RELIABLE. BUILT FOR YOU.</span>
+      <Link href="/" className="brand headerBrand" aria-label="ACE Power Shutter home">
+        <Image
+          src="/images/ace-logo.png"
+          alt="ACE Power Shutter — Secure. Reliable. Built for You."
+          width={2172}
+          height={724}
+          priority
+        />
       </Link>
       <nav className="nav" aria-label="Main navigation">
         <Link href="/services/">Services</Link>
