@@ -2,9 +2,8 @@
   --black: #05070b;
   --navy: #071a36;
   --navy-light: #102a4d;
-  /* Matched to the logo blue (#017bfa); --blue is a touch deeper so white button text passes WCAG AA. */
-  --blue: #0a6ee6;
-  --blue-light: #4ca3ff;
+  --blue: #1266df;
+  --blue-light: #78aefc;
   --white: #f7f8fa;
   --silver: #c5ccd6;
   --muted: #a2adbd;
@@ -84,8 +83,8 @@ img {
   color: #fff;
 }
 .pill.blue:hover {
-  border-color: #0857c0;
-  background: #0857c0;
+  border-color: #0847a6;
+  background: #0847a6;
 }
 .textlink {
   display: inline-block;
@@ -114,21 +113,49 @@ img {
   backdrop-filter: none;
 }
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
   color: var(--white);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.1em;
   white-space: nowrap;
 }
-.brandLogo {
-  width: 52px;
-  height: 52px;
-  flex: 0 0 auto;
+.headerBrand {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 12px;
+  line-height: 1;
 }
-.brandText span {
+.headerBrand img {
+  display: block;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+.headerBrand .headerBrandCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  color: var(--white);
+  font-size: inherit;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.headerBrandCopy strong {
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.headerBrandCopy > span {
+  margin: 0;
+  color: var(--silver);
+  font-size: clamp(8px, 0.65vw, 9px);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.brand span {
   display: block;
   margin-top: 5px;
   color: var(--silver);
@@ -187,15 +214,16 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 75% 60%;
-  filter: saturate(90%) contrast(105%) brightness(92%);
+  object-position: center 55%;
+  filter: grayscale(15%) saturate(75%) contrast(112%) brightness(72%);
 }
 .hero::before {
   position: absolute;
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(90deg, #05070bf0 0%, #071a36b8 38%, #05070b10 72%, transparent 100%);
+    linear-gradient(90deg, #05070bf2 0%, #071a36aa 42%, #05070b28 100%),
+    radial-gradient(ellipse at 52% 46%, transparent 32%, #05070b80 100%);
   content: '';
   pointer-events: none;
 }
@@ -283,7 +311,7 @@ img {
   color: #59616b;
 }
 .paper .eyebrow {
-  color: #0857c0;
+  color: #0847a6;
 }
 .introGrid {
   display: grid;
@@ -294,30 +322,13 @@ img {
 .introPhoto {
   position: relative;
   height: 550px;
-  margin-right: 10%;
+  margin-right: 0;
 }
 .introPhoto > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-}
-.glassNote {
-  position: absolute;
-  right: -20%;
-  bottom: 5%;
-  min-width: 230px;
-  padding: 28px 34px;
-  border: 1px solid #ffffff40;
-  background: #071a36e8;
-  backdrop-filter: blur(16px);
-}
-.glassNote p {
-  margin: 12px 0 0;
-  color: var(--white);
-  font:
-    26px/1.2 Georgia,
-    serif;
 }
 .introCopy {
   padding: 35px 0;
@@ -426,7 +437,7 @@ img {
 }
 .serviceCard:hover .serviceArrow {
   transform: translate(2px, -2px);
-  background: #0857c0;
+  background: #0847a6;
 }
 
 /* Benefits, property showcase, process and brand image */
@@ -624,7 +635,7 @@ img {
   color: var(--blue-light);
 }
 .paper .faqItem summary:hover {
-  color: #0857c0;
+  color: #0847a6;
 }
 .faqItem p {
   max-width: 700px;
@@ -652,6 +663,34 @@ img {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.contactPage { min-height: 70vh; }
+.contactLanding {
+  position: relative;
+  overflow: hidden;
+  padding: 112px 0 96px;
+  background:
+    linear-gradient(180deg, transparent 72%, var(--black)),
+    repeating-linear-gradient(180deg, #ffffff08 0 1px, transparent 1px 13px),
+    radial-gradient(ellipse at 83% 44%, #1266df24, transparent 43%),
+    #05070b;
+}
+.contactLanding .crumb { position: relative; z-index: 1; margin: 0 0 28px; opacity: .65; }
+.contactLayout { display: grid; grid-template-columns: minmax(280px, .82fr) minmax(0, 1.18fr); align-items: center; gap: clamp(48px, 9vw, 140px); }
+.contactIntro { align-self: center; }
+.contactIntro h1 { max-width: 560px; margin: 22px 0 18px; font-size: clamp(40px, 5.3vw, 70px); line-height: .98; letter-spacing: -.065em; font-weight: 700; }
+.contactIntro h1 span { display: block; color: #8dbaff; }
+.contactIntro p { max-width: 350px; margin: 0; color: var(--silver); font-size: 16px; line-height: 1.7; }
+.contactIntroRule { display: flex; justify-content: space-between; gap: 14px; max-width: 350px; margin-top: 46px; padding-top: 14px; border-top: 1px solid #ffffff24; color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.contactIntroRule span:first-child { color: var(--blue-light); }
+.contactDetails { border-top: 1px solid #ffffff2b; }
+.contactRow { display: grid; grid-template-columns: 25px minmax(0, 1fr) 20px; align-items: center; gap: 14px; min-height: 82px; padding: 14px 4px; border-bottom: 1px solid #ffffff2b; color: var(--blue-light); }
+.contactRow > span { display: grid; min-width: 0; gap: 5px; }
+.contactRow small { color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+.contactRow strong { overflow-wrap: anywhere; color: var(--white); font-size: 15px; font-weight: 600; }
+.contactRowArrow { color: #7386a2; transition: transform 160ms ease, color 160ms ease; }
+a.contactRow:hover .contactRowArrow { color: var(--blue-light); transform: translate(2px, -2px); }
+.contactLocation { align-items: start; padding-top: 19px; }
+.contactLocation em { color: var(--silver); font-size: 12px; font-style: normal; line-height: 1.5; }
 .form {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -688,7 +727,7 @@ img {
 .form select:focus,
 .form textarea:focus {
   border-color: var(--blue-light);
-  box-shadow: 0 0 0 2px #017bfa40;
+  box-shadow: 0 0 0 2px #1266df40;
 }
 .form select option {
   background: var(--navy);
@@ -818,7 +857,7 @@ img {
   font-size: 11px;
 }
 
-/* Floating WhatsApp contact button */
+/* Floating WhatsApp contact link */
 .whatsapp-float {
   position: fixed;
   z-index: 1000;
@@ -828,7 +867,7 @@ img {
   min-height: 56px;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
   padding: 0 20px;
   border: 1px solid #ffffff50;
   border-radius: 999px;
@@ -842,11 +881,9 @@ img {
     box-shadow 180ms ease,
     background 180ms ease;
 }
-.whatsapp-icon {
+.whatsapp-float svg {
   width: 25px;
   height: 25px;
-  flex: 0 0 auto;
-  color: #fff;
 }
 .whatsapp-float:hover {
   transform: translateY(-3px);
@@ -862,6 +899,33 @@ img {
 .pageHero {
   padding: 165px 0 80px;
   background: radial-gradient(ellipse at 82% 35%, #153760, transparent 45%), var(--black);
+}
+.faqHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--black);
+}
+.faqHeroImage {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(78%);
+}
+.faqHero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 7, 11, 0.92) 0%,
+    rgba(5, 7, 11, 0.58) 48%,
+    rgba(5, 7, 11, 0.18) 100%
+  );
+}
+.faqHeroContent {
+  position: relative;
 }
 .pageHero .title {
   max-width: 900px;
@@ -917,29 +981,30 @@ img {
 
 @media (max-width: 760px) {
   .wrap {
-    width: calc(100% - 36px);
+    width: calc(100% - 32px);
   }
   .header {
     min-height: 72px;
-    grid-template-columns: 1fr auto;
-    padding: 0 18px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 0 14px;
   }
-  .brand {
-    font-size: 13px;
+  .headerBrand {
+    min-width: 0;
+    gap: 8px;
   }
-  .brand {
-    gap: 9px;
-  }
-  .header .brandText > span {
-    display: none;
-  }
-  .header .brandLogo {
+  .headerBrand img {
     width: 44px;
     height: 44px;
   }
-  .brandText span {
-    font-size: 7px;
-    letter-spacing: 0.17em;
+  .headerBrandCopy strong {
+    font-size: clamp(10px, 2.8vw, 14px);
+    letter-spacing: 0.08em;
+  }
+  .headerBrandCopy > span {
+    font-size: clamp(5px, 1.45vw, 8px);
+    letter-spacing: 0.13em;
+    margin-top: 0;
   }
   .nav,
   .headerActions {
@@ -965,6 +1030,8 @@ img {
   .mobileQuote {
     min-height: 40px;
     padding: 10px 14px;
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
   .whatsapp-float {
     right: max(16px, env(safe-area-inset-right));
@@ -1004,34 +1071,51 @@ img {
   .hero {
     min-height: 0;
     align-items: flex-start;
-    padding: 300px 0 52px;
-  }
-
-  .hero::before {
-    background: linear-gradient(180deg, #05070b99 0, transparent 90px, transparent 230px, #05070b 330px);
+    padding: clamp(92px, 13svh, 116px) 0 28px;
   }
   .heroImage {
-    height: 330px;
-    filter: none;
-    object-position: center 80%;
-    transform: scale(1.55);
-    transform-origin: 55% 78%;
+    object-position: 58% center;
+    filter: saturate(88%) contrast(106%) brightness(82%);
+  }
+  .hero::before {
+    background:
+      linear-gradient(90deg, #05070bd2 0%, #071a3688 62%, #05070b32 100%),
+      radial-gradient(ellipse, transparent 30%, #05070b55);
   }
   .hero h1 {
-    font-size: clamp(50px, 13vw, 72px);
+    margin: 16px 0;
+    font-size: clamp(40px, 10.8vw, 54px);
+    line-height: 0.98;
   }
   .hero p {
-    max-width: 480px;
+    max-width: 34ch;
     font-size: 14px;
+    line-height: 1.6;
+  }
+  .hero .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .hero .actions .pill {
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 7px;
+    font-size: 11px;
+    white-space: nowrap;
   }
   .heroNote {
     display: none;
   }
   .scrollLink {
-    margin-top: 32px;
+    margin-top: 20px;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
   }
   .section {
-    padding: 74px 0;
+    padding: clamp(48px, 7vw, 60px) 0;
   }
   .introGrid,
   .serviceDetail,
@@ -1041,24 +1125,15 @@ img {
     gap: 28px;
   }
   .introPhoto {
-    height: 370px;
+    height: clamp(250px, 68vw, 340px);
     margin-right: 0;
-  }
-  .glassNote {
-    right: 12px;
-    bottom: 12px;
-    min-width: 0;
-    padding: 20px;
-  }
-  .glassNote p {
-    font-size: 21px;
   }
   .introCopy {
     padding-top: 5px;
   }
   .section h2,
   .contactGrid h2 {
-    font-size: 43px;
+    font-size: clamp(34px, 9.5vw, 43px);
   }
   .serviceHeading {
     display: block;
@@ -1068,8 +1143,8 @@ img {
   }
   .serviceGrid {
     grid-template-columns: 1fr;
-    gap: 14px;
-    margin-top: 32px;
+    gap: 12px;
+    margin-top: 24px;
   }
   .serviceCard,
   .serviceCard.card-1,
@@ -1079,7 +1154,7 @@ img {
   .serviceCard.card-5,
   .serviceCard.card-6 {
     grid-column: 1;
-    height: 300px;
+    height: clamp(230px, 68vw, 300px);
   }
   .serviceCardContent {
     display: grid;
@@ -1102,9 +1177,6 @@ img {
     height: 38px;
     flex-basis: 38px;
   }
-  .serviceCard h3 {
-    font-size: 25px;
-  }
   .benefits {
     grid-template-columns: 1fr 1fr;
     gap: 0 16px;
@@ -1118,7 +1190,7 @@ img {
   }
   .showcaseCard,
   .commercialShow {
-    height: 370px;
+    height: clamp(280px, 78vw, 350px);
     margin-top: 0;
   }
   .showcaseCard h3 {
@@ -1129,10 +1201,10 @@ img {
     gap: 24px 16px;
   }
   .brandStatement {
-    height: 420px;
+    height: clamp(320px, 90vw, 400px);
   }
   .brandStatement h2 {
-    font-size: 52px;
+    font-size: clamp(38px, 10vw, 48px);
   }
   .bannerInner {
     align-items: flex-start;
@@ -1149,13 +1221,16 @@ img {
     grid-column: 1 / -1;
   }
   .pageHero {
-    padding: 132px 0 52px;
+    padding: 116px 0 42px;
+  }
+  .crumb {
+    margin-bottom: 24px;
   }
   .pageHero .title {
-    font-size: clamp(45px, 12vw, 65px);
+    font-size: clamp(38px, 10.5vw, 54px);
   }
   .serviceDetail img {
-    height: 340px;
+    height: clamp(240px, 70vw, 330px);
   }
   .form {
     grid-template-columns: 1fr;
@@ -1172,46 +1247,75 @@ img {
     grid-column: 1;
   }
   .aboutImage img {
-    height: 320px;
+    height: clamp(240px, 68vw, 320px);
   }
+  .contactLanding { padding: 104px 0 64px; }
+  .contactLanding .crumb { margin-bottom: 22px; }
+  .contactLayout { grid-template-columns: 1fr; gap: 30px; }
+  .contactIntro h1 { margin: 15px 0 12px; font-size: clamp(38px, 10vw, 52px); }
+  .contactIntro p { font-size: 14px; }
+  .contactIntroRule { display: none; }
+  .contactRow { min-height: 72px; gap: 11px; }
+  .contactRow strong { font-size: 14px; }
+  .contactLocation { min-height: 90px; }
 }
 
 @media (max-width: 380px) {
   .wrap {
-    width: calc(100% - 30px);
+    width: calc(100% - 28px);
   }
-  .brand {
-    font-size: 11px;
+  .headerBrand {
+    gap: 6px;
   }
-  .brandText span {
-    font-size: 6px;
+  .headerBrand img {
+    width: 36px;
+    height: 36px;
+  }
+  .headerBrandCopy strong {
+    font-size: 10px;
+  }
+  .headerBrandCopy > span {
+    font-size: 5px;
+    letter-spacing: 0.08em;
+  }
+  .mobileNav {
+    gap: 4px;
   }
   .mobileQuote {
-    padding-inline: 10px;
-    font-size: 11px;
-    white-space: nowrap;
+    min-height: 36px;
+    padding: 8px 9px;
+    font-size: 10px;
   }
-  .header .brandLogo {
-    width: 38px;
-    height: 38px;
-  }
-  .brand {
-    gap: 7px;
-    letter-spacing: 0.04em;
+  .mobileNav button {
+    width: 36px;
+    height: 36px;
   }
   .header {
-    gap: 8px;
-    padding: 0 10px 0 14px;
-  }
-  .hero {
-    min-height: 0;
+    gap: 6px;
+    padding-inline: 10px;
   }
   .hero h1 {
-    font-size: clamp(42px, 13vw, 52px);
+    font-size: clamp(38px, 11.5vw, 44px);
     letter-spacing: -0.06em;
   }
   .hero p {
     font-size: 13px;
+  }
+  .hero .actions {
+    grid-template-columns: 1fr;
+    width: min(100%, 320px);
+  }
+  .hero .actions .pill {
+    justify-content: center;
+    min-height: 48px;
+    padding-inline: 14px;
+    font-size: 12px;
+  }
+  .benefits {
+    grid-template-columns: 1fr;
+  }
+  .steps {
+    grid-template-columns: 1fr;
   }
   .pageHero .title {
     font-size: clamp(40px, 12vw, 52px);
@@ -1220,14 +1324,6 @@ img {
   .introPhoto {
     height: 300px;
   }
-  .glassNote {
-    right: 10px;
-    bottom: 10px;
-    padding: 16px;
-  }
-  .glassNote p {
-    font-size: 19px;
-  }
   .serviceCard,
   .serviceCard.card-1,
   .serviceCard.card-2,
@@ -1235,198 +1331,17 @@ img {
   .serviceCard.card-4,
   .serviceCard.card-5,
   .serviceCard.card-6 {
-    height: 270px;
+    height: clamp(230px, 72vw, 270px);
   }
   .showcaseCard,
   .commercialShow {
     height: 310px;
   }
-  .hero .actions {
-    align-items: stretch;
-    flex-direction: column;
-    max-width: 260px;
-  }
-  .benefits,
   .footerCols {
     grid-template-columns: 1fr;
   }
   .footerBrand {
     grid-column: 1;
-  }
-  .steps {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Fixed call and WhatsApp bar on phones */
-.mobileCallBar {
-  display: none;
-}
-@media (max-width: 760px) {
-  body {
-    padding-bottom: calc(64px + env(safe-area-inset-bottom));
-  }
-  .whatsapp-float {
-    display: none;
-  }
-  .mobileCallBar {
-    position: fixed;
-    z-index: 1000;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-    border-top: 1px solid #ffffff24;
-    background: #05070bf2;
-    backdrop-filter: blur(8px);
-  }
-  .mobileCallBar a {
-    display: inline-flex;
-    min-height: 48px;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border-radius: 999px;
-    color: #fff;
-    font-size: 15px;
-    font-weight: 700;
-  }
-  .mobileCallBar-call {
-    background: var(--blue);
-  }
-  .mobileCallBar-whatsapp {
-    background: #13843f;
-  }
-  .pageHero .actions .pill {
-    flex: 1 1 200px;
-  }
-}
-
-/* Trust strip under the hero */
-.trustStrip {
-  border-block: 1px solid #ffffff1c;
-  background: var(--navy);
-}
-.trustList {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-}
-.trustItem {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 22px 14px;
-  color: var(--silver);
-  font-size: 12px;
-  line-height: 1.35;
-}
-.trustItem svg {
-  flex: 0 0 auto;
-  color: var(--blue-light);
-}
-.trustItem b {
-  display: block;
-  color: var(--white);
-  font-size: 15px;
-}
-.trustItem.isPlaceholder {
-  outline: 1px dashed #ffb84d;
-  outline-offset: -6px;
-}
-.trustItem em {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  color: #ffb84d;
-  font-size: 9px;
-  font-style: normal;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* Recent jobs, before and after */
-.jobsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  margin-top: 36px;
-}
-.jobPhotos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-}
-.jobPhotos figure {
-  position: relative;
-  margin: 0;
-}
-.jobPhotos img,
-.photoPlaceholder {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-}
-.photoPlaceholder {
-  display: grid;
-  place-items: center;
-  border: 1px dashed #ffb84d;
-  background: var(--navy-light);
-  color: #ffb84d;
-  font-size: 11px;
-  text-transform: uppercase;
-}
-.jobPhotos figcaption {
-  position: absolute;
-  bottom: 8px;
-  left: 8px;
-  padding: 3px 8px;
-  background: #05070bcc;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.jobCard h3 {
-  margin: 14px 0 4px;
-  font-size: 18px;
-}
-.jobCard p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-@media (max-width: 1050px) {
-  .trustList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 760px) {
-  .trustList {
-    grid-template-columns: 1fr 1fr;
-  }
-  .trustItem {
-    padding: 16px 8px;
-  }
-  .trustItem b {
-    font-size: 14px;
-  }
-  .jobsGrid {
-    display: flex;
-    overflow-x: auto;
-    gap: 14px;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 6px;
-  }
-  .jobCard {
-    flex: 0 0 82%;
-    scroll-snap-align: start;
   }
 }
 

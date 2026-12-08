@@ -7,10 +7,16 @@ import MobileNav from './mobile-nav';
 export function SiteHeader() {
   return (
     <header className="header">
-      <Link href="/" className="brand" aria-label="ACE Power Shutter home">
-        <Image className="brandLogo" src="/images/logo.png" alt="" width={52} height={52} priority />
-        <span className="brandText">
-          ACE POWER SHUTTER
+      <Link href="/" className="brand headerBrand" aria-label="ACE Power Shutter home">
+        <Image
+          src="/images/ace-badge.png"
+          alt=""
+          width={1279}
+          height={1230}
+          priority
+        />
+        <span className="headerBrandCopy">
+          <strong>ACE POWER SHUTTER</strong>
           <span>SECURE. RELIABLE. BUILT FOR YOU.</span>
         </span>
       </Link>
@@ -40,12 +46,9 @@ export function SiteFooter() {
       <div className="wrap">
         <div className="footerCols">
           <div className="footerBrand">
-            <Link href="/" className="brand" aria-label="ACE Power Shutter home">
-              <Image className="brandLogo" src="/images/logo.png" alt="" width={52} height={52} />
-              <span className="brandText">
-                ACE POWER SHUTTER
-                <span>SECURE. RELIABLE. BUILT FOR YOU.</span>
-              </span>
+            <Link href="/" className="brand">
+              ACE POWER SHUTTER
+              <span>SECURE. RELIABLE. BUILT FOR YOU.</span>
             </Link>
             <p>Quality work, on time, every time.</p>
           </div>
@@ -95,7 +98,7 @@ export function SiteFooter() {
   );
 }
 
-export function ServiceCard({ service, index = 0, priority = false }) {
+export function ServiceCard({ service, index = 0 }) {
   return (
     <Link className={`serviceCard card-${index + 1}`} href={`/services/${service.slug}/`}>
       <Image
@@ -103,7 +106,7 @@ export function ServiceCard({ service, index = 0, priority = false }) {
         alt={`${service.short} for Melbourne homes and businesses`}
         fill
         sizes="(max-width: 760px) 100vw, 58vw"
-        priority={priority}
+        priority={index < 2}
       />
       <div className="serviceCardContent">
         <span className="serviceCategory">ACE / {String(index + 1).padStart(2, '0')}</span>
@@ -116,17 +119,11 @@ export function ServiceCard({ service, index = 0, priority = false }) {
   );
 }
 
-// priorityCount preloads the first cards; use it only where the gallery is above the fold.
-export function ServiceGallery({ items = services, priorityCount = 0 }) {
+export function ServiceGallery({ items = services }) {
   return (
     <div className="serviceGrid">
       {items.map((service, index) => (
-        <ServiceCard
-          key={service.slug}
-          service={service}
-          index={index}
-          priority={index < priorityCount}
-        />
+        <ServiceCard key={service.slug} service={service} index={index} />
       ))}
     </div>
   );
