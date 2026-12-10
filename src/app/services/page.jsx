@@ -1,15 +1,13 @@
 import { ServiceGallery, CTASection, Breadcrumb } from '@/components/site';
-import { pageMetadata, breadcrumbSchema, JsonLd } from '@/lib/seo';
-export const metadata = pageMetadata({
+export const metadata = {
   title: 'Roller Shutter Services Melbourne',
   description:
-    'Roller shutter services across Melbourne: sales, installation, repairs, servicing, motor replacement and commercial shutters for homes and businesses. Free quotes.',
-  path: '/services/',
-});
+    'Explore roller shutter sales, installation, repairs, servicing and motor replacement from ACE Power Shutter.',
+  alternates: { canonical: '/services/' },
+};
 export default function Services() {
   return (
     <main>
-      <JsonLd data={breadcrumbSchema([{ name: 'Services', path: '/services/' }])} />
       <section className="pageHero">
         <div className="wrap">
           <Breadcrumb items={[{ name: 'Services' }]} />
@@ -23,7 +21,7 @@ export default function Services() {
       </section>
       <section className="section paper">
         <div className="wrap">
-          <ServiceGallery priorityCount={2} />
+          <ServiceGallery />
         </div>
       </section>
       <section className="section">

@@ -1,8 +1,6 @@
 export const services = [
   {
     slug: 'roller-shutters-for-sale',
-    metaDescription:
-      'Roller shutters for sale in Melbourne. Manual, electric and smart window shutters in a range of colours, measured and quoted for your home. Free quotes.',
     title: 'Roller shutters for sale',
     short: 'Roller Shutter Sales',
     subtitle: 'A considered choice for comfort, privacy and everyday security.',
@@ -26,8 +24,6 @@ export const services = [
   },
   {
     slug: 'roller-shutter-installation',
-    metaDescription:
-      'Roller shutter installation across Melbourne for homes and businesses. On-site measure, manual or electric operation, and a clear quote before work starts.',
     title: 'Roller shutter installation',
     short: 'Roller Shutter Installation',
     subtitle: 'Measured, supplied and fitted for your property.',
@@ -48,8 +44,6 @@ export const services = [
   },
   {
     slug: 'roller-shutter-repairs',
-    metaDescription:
-      'Roller shutter repairs in Melbourne. Stuck, jammed, noisy or crooked shutters, broken slats, straps, switches and remotes. Call 1300 025 111 for a quote.',
     title: 'Roller shutter repairs',
     short: 'Roller Shutter Repairs',
     subtitle: 'Practical help for stuck, jammed, noisy or damaged shutters.',
@@ -73,8 +67,6 @@ export const services = [
   },
   {
     slug: 'roller-shutter-servicing',
-    metaDescription:
-      'Roller shutter servicing in Melbourne. Guides and slats cleaned, alignment and limits adjusted, motors and remotes checked. Book a service on 1300 025 111.',
     title: 'Roller shutter servicing',
     short: 'Roller Shutter Servicing',
     subtitle: 'Attentive checks for the parts that keep shutters moving.',
@@ -95,8 +87,6 @@ export const services = [
   },
   {
     slug: 'roller-shutter-motor-replacement',
-    metaDescription:
-      'Roller shutter motor replacement in Melbourne. Motor testing and fault finding, replacement motors, manual-to-electric upgrades and smart controls.',
     title: 'Motor replacement',
     short: 'Roller Shutter Motor Replacement',
     subtitle: 'Motor testing, fault finding and replacement options.',
@@ -120,8 +110,6 @@ export const services = [
   },
   {
     slug: 'commercial-roller-shutters',
-    metaDescription:
-      'Commercial roller shutters in Melbourne for shopfronts, warehouses, offices and garages. Sales, installation, repairs and servicing around your trading hours.',
     title: 'Commercial roller shutters',
     short: 'Commercial Roller Shutters',
     subtitle: 'Shutter sales, installation and care for Melbourne workplaces.',
@@ -151,7 +139,7 @@ export const faqs = [
   ],
   [
     'Do you offer free quotes?',
-    'Yes. Call 1300 025 111 or message us on WhatsApp for a free quote.',
+    'Contact ACE Power Shutter to discuss your requirements and request a quote.',
   ],
   [
     'Can you repair any brand of roller shutter?',
@@ -207,27 +195,11 @@ export const benefits = [
   'Smart control',
 ];
 export const photos = {
-  home: '/images/sales.jpg',
-  install: '/images/installation.jpg',
-  repair: '/images/repairs.jpg',
-  service: '/images/servicing.jpg',
-  motor: '/images/motor_replacement.jpg',
-  commercial: '/images/commercial.jpg',
-  hero: '/images/hero.jpg',
+  home: '/images/sales.png',
+  install: '/images/installation.png',
+  repair: '/images/repairs.png',
+  service: '/images/servicing.png',
+  motor: '/images/motor_replacement.png',
+  commercial: '/images/commercial.png',
+  hero: '/images/hero.png',
 };
-
-// Show marked placeholders for details the client still has to confirm (dev server, or a preview build with NEXT_PUBLIC_SHOW_PLACEHOLDERS=1).
-export const showPlaceholders =
-  process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === '1';
-
-// Trust strip under the homepage hero. Fill in value once the client confirms it; null hides the item on the live site.
-export const trustItems = [
-  { icon: 'star', value: null, placeholder: '4.9 ★', label: 'Google rating' },
-  { icon: 'clock', value: null, placeholder: 'Same-day', label: 'repairs' },
-  { icon: 'home', value: 'Free quotes', label: 'homes & businesses' },
-  { icon: 'pin', value: 'Melbourne-wide', label: 'service' },
-];
-
-// Recent jobs with before and after photos, e.g.
-// { title: 'Motor replacement', suburb: 'Glen Waverley', before: '/images/jobs/gw-before.jpg', after: '/images/jobs/gw-after.jpg' }
-export const recentJobs = [];

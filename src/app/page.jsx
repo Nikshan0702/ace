@@ -3,15 +3,6 @@ import Image from 'next/image';
 import { ArrowUpRight, Phone } from 'lucide-react';
 import { ServiceGallery, CTASection, FAQList } from '@/components/site';
 import { faqs, benefits, photos } from '@/lib/site-data';
-import QuoteForm from '@/components/quote-form';
-import { TrustStrip, RecentJobs } from '@/components/trust';
-import { pageMetadata } from '@/lib/seo';
-export const metadata = pageMetadata({
-  absoluteTitle: 'Roller Shutters Melbourne | ACE Power Shutter',
-  description:
-    'Roller shutter repairs, motor replacement, servicing and installation for Melbourne homes and businesses. Stuck or jammed shutter? Free quotes on 1300 025 111.',
-  path: '/',
-});
 export default function Home() {
   return (
     <main>
@@ -25,16 +16,17 @@ export default function Home() {
           sizes="100vw"
         />
         <div className="wrap heroContent">
-          <div className="eyebrow">Secure. Reliable. Built for you.</div>
+          <div className="eyebrow">Melbourne · Residential & commercial</div>
           <h1>
-            Roller shutters
+            Secure.
             <br />
-            Melbourne.
+            Reliable.
+            <br />
+            Built for You.
           </h1>
           <p>
-            Stuck shutter, failed motor or new install? We handle roller shutter repairs, motor
-            replacement, servicing and installation for Melbourne homes and businesses. Free
-            quotes.
+            Premium roller shutter sales, installation, servicing, repairs and motor replacement for
+            homes and businesses across Melbourne.
           </p>
           <div className="actions">
             <Link className="pill blue" href="/contact/">
@@ -56,25 +48,16 @@ export default function Home() {
           for Melbourne properties
         </div>
       </section>
-      <TrustStrip />
       <section className="section" id="introduction">
         <div className="wrap introGrid">
           <div className="introPhoto">
             <Image
-              src={photos.home}
-              width={1100}
-              height={900}
-              alt="Modern Australian home with external roller shutters"
+              src="/images/image.png"
+              width={992}
+              height={980}
+              alt="White roller shutter installed in a brick wall"
               sizes="(max-width:760px) 100vw, 55vw"
             />
-            <div className="glassNote">
-              <span className="eyebrow">ACE Power Shutter</span>
-              <p>
-                Quality work,
-                <br />
-                on time, every time.
-              </p>
-            </div>
           </div>
           <div className="introCopy">
             <div className="eyebrow">A little more peace of mind</div>
@@ -112,7 +95,6 @@ export default function Home() {
           <ServiceGallery />
         </div>
       </section>
-      <RecentJobs />
       <section className="section benefitsSection">
         <div className="wrap">
           <div className="eyebrow">Made for everyday living</div>
@@ -237,23 +219,6 @@ export default function Home() {
             </Link>
           </div>
           <FAQList items={faqs} limit={3} />
-        </div>
-      </section>
-      <section className="section contactHome">
-        <div className="wrap contactGrid">
-          <div>
-            <div className="eyebrow">Talk to the team</div>
-            <h2>
-              Let’s talk about
-              <br />
-              your shutters.
-            </h2>
-            <p className="lead">
-              Call <a href="tel:1300025111">1300 025 111</a> or email{' '}
-              <a href="mailto:info@acepowershutter.com.au">info@acepowershutter.com.au</a>.
-            </p>
-          </div>
-          <QuoteForm />
         </div>
       </section>
       <CTASection />
